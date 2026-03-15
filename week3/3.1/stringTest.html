@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>String Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 1. load vue2 from lib folder -->
+    <script src="./lib/vue.js"></script>
+</head>
+
+<body>
+    <!-- 2.Vue App -->
+    <div id="app">
+        <h2>String Test App</h2>
+
+        <!-- 3.Input username -->
+        <label for="nameInput">Please enter your name:</label>
+        <input type="text" id="nameInput" v-model="strName" placeholder="Type your name here">
+
+        <!-- 4.  Check the name  -->
+        <p v-if="strName.toLowerCase() == 'xikai sun'"> {{ strName }} is my name, awesome name!</p>
+        <p v-else-if="strName && strName.toLowerCase() !== 'xikai sun'">{{ strName }} is not my name!</p>
+        <p v-else>Please enter your name!</p>
+    </div>
+
+
+    <!-- 5. Create a Vue instance, start vue -->
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                strName: ''
+            }
+        });
+    </script>
+</body>
+
+</html>

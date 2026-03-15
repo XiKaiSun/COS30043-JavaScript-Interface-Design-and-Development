@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registration Form</title>
+
+    <!-- import bootstrap from frameworks folder -->
+    <link href="./frameworks/bootstrap.min.css" rel="stylesheet">
+
+    <!-- import vue from frameworks folder -->
+    <script src="./frameworks/vue.js"></script>
+</head>
+
+<body>
+
+    <div id="app" class="container mt-4">
+        <h2 class="mb-4">Phone Registration Form</h2>
+            <!-- Username -->
+            <div class="mb-3">
+                <label for="username" class="form-label">Username:</label>
+                <input id="username" name="username" type="text" v-model="username" class="form-control" required>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Password:</label>
+                <input id="password" name="password" type="password" v-model="password" class="form-control" required>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Re-enter Password:</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" v-model="confirmPassword"
+                    class="form-control" required>
+                <small class="text-danger" v-if="confirmPassword && confirmPassword !== password">
+                    Passwords do not match!
+                </small>
+            </div>
+
+            <!-- Mobile OS Radio -->
+            <div class="mb-3">
+                <label class="form-label">Mobile Operating System:</label>
+                <div>
+                    <div class="form-check form-check-inline" v-for="os in osOptions" :key="os.value">
+                        <input class="form-check-input" type="radio" :id="'os-' + os.value" name="mobileOS"
+                            :value="os.value" v-model="selectedOS">
+                        <label class="form-check-label" :for="'os-' + os.value">{{ os.label }}</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone Model Dropdown -->
+            <div class="mb-3">
+                <label for="phoneModel" class="form-label">Phone Model:</label>
+                <select id="phoneModel" name="phoneModel" v-model="selectedModel" class="form-select" required>
+                    <option disabled value="">-- Select a Model --</option>
+                    <option v-for="item in filteredModels" :key="item.model" :value="item.model">
+                        {{ item.model }}
+                    </option>
+                </select>
+            </div>
+
+        <!-- Summary -->
+        <div class="mt-4">
+            <h5>Summary:</h5>
+            <ul>
+                <li><strong>Username:</strong> {{ username || '-' }}</li>
+                <li><strong>Mobile OS:</strong> {{ selectedOSLabel }}</li>
+                <li><strong>Phone Model:</strong> {{ selectedModel || '-' }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                username: '',
+                password: '',
+                confirmPassword: '',
+                selectedOS: 'Android',  // default option Android
+                selectedModel: '',
+                osOptions: [
+                    { value: 'Android', label: 'Android' },
+                    { value: 'IOS', label: 'IOS' },
+                    { value: 'Windows', label: 'Windows' }
+                ],
+                phoneModels: [
+                    { model: 'HTC 10', os: 'Android' },
+                    { model: 'Nokia 6', os: 'Android' },
+                    { model: 'Samsung Galaxy 20 Ultra', os: 'Android' },
+                    { model: 'IDD VIOS Non Windows', os: 'Android' },
+                    { model: 'iPhone X', os: 'IOS' },
+                    { model: 'iPhone Xs Max', os: 'IOS' },
+                    { model: 'iPhone 11 Pro Max', os: 'IOS' },
+                    { model: 'IDD Windows Non Android', os: 'IOS' },
+                    { model: 'HP Elite x3', os: 'Windows' },
+                    { model: 'Microsoft 950', os: 'Windows' },
+                    { model: 'Microsoft 950XL', os: 'Windows' },
+                    { model: 'IDD VIOS Non Android', os: 'Windows' }
+                ]
+            },
+            computed: {
+                filteredModels() {
+                    // based on the selected OS, filter the phone models
+                    return this.phoneModels.filter(item => item.os === this.selectedOS);
+                },
+                selectedOSLabel() {
+                    const found = this.osOptions.find(os => os.value === this.selectedOS);
+                    return found ? found.label : '';
+                }
+            },
+            watch: {
+                // watch the selected OS and reset the selected model
+                selectedOS(newVal, oldVal) {
+                    console.log("=======divide line=======");
+                    console.log('New OS:', newVal);
+                    console.log('Old OS:', oldVal);
+                    this.selectedModel = '';
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

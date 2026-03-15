@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BMI Calculator</title>
+    <!-- import vue from frameworks folder -->
+    <script src="./frameworks/vue.js"></script>
+</head>
+
+<body>
+    <h1>Compute App</h1>
+    <div id="app">
+            <!-- Input for weight in kilograms -->
+            <div>
+                <label>Enter weight in kilograms:</label>
+                <input type="number" v-model.number="numWt" min="0" step="any">
+            </div>
+            <!-- Input for height in centimeters -->
+            <div>
+                <label>Enter height in centimetres:</label>
+                <input type="number" v-model.number="numHt" min="0" step="any">
+            </div>
+
+            <div>
+                <!-- Display computed BMI rounded to 2 decimal places -->
+                <p>Computed BMI is: <strong>{{ computedBMI.toFixed(2) }}</strong></p>
+                <!-- Display BMI category based on computedBMI value -->
+                <p v-if="computedBMI > 0 && computedBMI < 18.5">You are underweight.</p>
+                <p v-else-if="computedBMI >= 18.5 && computedBMI < 25">You have a normal weight.</p>
+                <p v-else-if="computedBMI >= 25 && computedBMI < 30">You are overweight.</p>
+                <p v-else-if="computedBMI >= 30">You are obese.</p>
+                <p v-else>Please enter valid weight and height.</p>
+            </div>
+    </div>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                numWt: 0, // default weight is 0
+                numHt: 0 // default height is 0
+            },
+            computed: {
+                // Computed BMI
+                computedBMI() {
+                    if (this.numHt > 0) {
+                        let heightMeters = this.numHt / 100;
+                        return this.numWt / (heightMeters * heightMeters);
+                    }
+                    return 0;
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./frameworks/bootstrap.min.css" rel="stylesheet">
+    <script src="./frameworks/vue.js"></script>
+    <script src="./frameworks/vuejs-paginate.js"></script>
+    <script src="./frameworks/vue-router.js"></script>
+    <title>Single Page App</title>
+</head>
+
+<body class="bg-light">
+    <div class="container mt-4" id="app">
+        <div class="w-60 mx-auto card shadow-sm ">
+            <div class="card-body p-4">            
+                <h1 class="mb-4">Single Page App</h1>
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item">
+                        <router-link to="/stringtest" class="nav-link" active-class="active">String Test</router-link>
+                    </li>
+                    <li class="nav-item">
+                        <router-link to="/posts" class="nav-link" active-class="active">Post Management</router-link>
+                    </li>
+                    <li class="nav-item">
+                        <router-link to="/marks" class="nav-link" active-class="active">Student Marks</router-link>
+                    </li>
+                    <li class="nav-item">
+                        <router-link to="/fetchtest" class="nav-link" active-class="active">Fetch Test</router-link>
+                    </li>
+                </ul>
+                <router-view></router-view>
+            </div>
+        </div>
+    </div>
+    <script src="./js/studentmarksarray.js"></script>
+    <script src="./js/singlepageapp.js"></script>
+</body>
+
+</html>

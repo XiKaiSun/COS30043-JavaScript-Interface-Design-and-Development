@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lookup app</title>
+
+    <!-- import bootstrap from frameworks folder -->
+    <link href="./frameworks/bootstrap.min.css" rel="stylesheet">
+
+    <!-- import vue2 from frameworks folder -->
+    <script src="./frameworks/vue.js"></script>
+</head>
+
+<body>
+    <div id="app" class="container mt-4">
+
+        <h2 class="mb-4">Unit Lookup</h2>
+
+        <!-- Filters -->
+        <div class="mb-3">
+            <label>Search filter (Unit Code):</label>
+            <input type="text" class="form-control" v-model="filters.code" placeholder="Unit code">
+        </div>
+
+        <div class="mb-3">
+            <label>Search filter (Unit Description):</label>
+            <input type="text" class="form-control" v-model="filters.desc" placeholder="Unit description">
+        </div>
+
+        <div class="mb-3">
+            <label>Unit Type:</label>
+            <div>
+                <label class="me-3">
+                    <input type="radio" value="all" v-model="filters.type"> All
+                </label>
+                <label class="me-3">
+                    <input type="radio" value="core" v-model="filters.type"> Core
+                </label>
+                <label class="me-3">
+                    <input type="radio" value="software development" v-model="filters.type"> Software Development
+                </label>
+                <label>
+                    <input type="radio" value="systems analysis" v-model="filters.type"> Systems Analysis
+                </label>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Unit Code</th>
+                        <th scope="col">Unit Description</th>
+                        <th scope="col">Credit Points</th>
+                        <th scope="col">Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="unit in filteredUnits" :key="unit.code">
+                        <td>{{ unit.code }}</td>
+                        <td>{{ unit.desc }}</td>
+                        <td>{{ unit.cp.toFixed(2) }}</td>
+                        <td>{{ unit.type }}</td>
+                    </tr>
+                    <tr v-if="filteredUnits.length === 0">
+                        <td colspan="4" class="text-center text-muted">No units found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                filters: {
+                    code: "",
+                    desc: "",
+                    type: "all",
+                },
+                units: [
+                    { code: "ICT10001", desc: "Problem Solving with ICT", cp: 12.5, type: "Core" },
+                    { code: "COS10005", desc: "Web Development", cp: 12.5, type: "Core" },
+                    { code: "INF10003", desc: "Introduction to Business Information Systems", cp: 12.5, type: "Core" },
+                    { code: "INF10002", desc: "Database Analysis and Design", cp: 12.5, type: "Core" },
+                    { code: "COS10009", desc: "Introduction to Programming", cp: 12.5, type: "Core" },
+                    { code: "INF30029", desc: "Information Technology Project Management", cp: 12.5, type: "Core" },
+                    { code: "ICT30005", desc: "Professional Issues in Information Technology", cp: 12.5, type: "Core" },
+                    { code: "ICT30001", desc: "Information Technology Project", cp: 12.5, type: "Core" },
+                    { code: "COS20001", desc: "User-Centred Design", cp: 12.5, type: "Software Development" },
+                    { code: "TNE10005", desc: "Network Administration", cp: 12.5, type: "Software Development" },
+                    { code: "COS20016", desc: "Operating System Configuration", cp: 12.5, type: "Software Development" },
+                    { code: "SWE20001", desc: "Development Project 1 - Tools and Practices", cp: 12.5, type: "Software Development" },
+                    { code: "COS20007", desc: "Object Oriented Programming", cp: 12.5, type: "Software Development" },
+                    { code: "COS30015", desc: "IT Security", cp: 12.5, type: "Software Development" },
+                    { code: "COS30043", desc: "Interface Design and Development", cp: 12.5, type: "Software Development" },
+                    { code: "COS30017", desc: "Software Development for Mobile Devices", cp: 12.5, type: "Software Development" },
+                    { code: "INF20012", desc: "Enterprise Systems", cp: 12.5, type: "Systems Analysis" },
+                    { code: "ACC10007", desc: "Financial Information for Decision Making", cp: 12.5, type: "Systems Analysis" },
+                    { code: "INF20003", desc: "Requirements Analysis and Modelling", cp: 12.5, type: "Systems Analysis" },
+                    { code: "ACC20014", desc: "Management Decision Making", cp: 12.5, type: "Systems Analysis" },
+                    { code: "INF30005", desc: "Business Process Management", cp: 12.5, type: "Systems Analysis" },
+                    { code: "INF30003", desc: "Business Information Systems Analysis", cp: 12.5, type: "Systems Analysis" },
+                    { code: "INF30020", desc: "Information Systems Risk and Security", cp: 12.5, type: "Systems Analysis" },
+                    { code: "INF30001", desc: "Systems Acquisition & Implementation Management", cp: 12.5, type: "Systems Analysis" }
+                ]
+            },
+            computed: {
+                filteredUnits() {
+                    let filtered = this.units;
+
+                    // Filter by code, no case sensitive
+                    if (this.filters.code.trim() !== "") {
+                        filtered = filtered.filter(u =>
+                            u.code.toLowerCase().includes(this.filters.code.toLowerCase())
+                        );
+                    }
+
+                    // Filter by description, no case sensitive
+                    if (this.filters.desc.trim() !== "") {
+                        filtered = filtered.filter(u =>
+                            u.desc.toLowerCase().includes(this.filters.desc.toLowerCase())
+                        );
+                    }
+
+                    // Filter by type if not "all"
+                    if (this.filters.type !== "all") {
+                        filtered = filtered.filter(
+                            u => u.type.toLowerCase() === this.filters.type.toLowerCase()
+                        );
+                    }
+
+                    // Sort by description ascending
+                    return filtered.sort((a, b) => a.desc.localeCompare(b.desc));
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

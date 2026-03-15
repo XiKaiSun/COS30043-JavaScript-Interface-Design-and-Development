@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <script src="./frameworks/vue.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h1>Number Guessing Game</h1>
+        <p>{{ message }}</p>
+        <!-- input type number -->
+        <input type="number" v-model.number="guess" placeholder="Enter your guess">
+        <br><br>
+        <!-- button -->
+        <button type="button" @click="checkGuess">Check Guess</button>
+        <button type="button" @click="giveUp">Give Up</button>
+        <button type="button" @click="startOver">Start Over</button>
+    </div>
+
+    <script src="js/appGame.js"></script>
+</body>
+
+</html>
